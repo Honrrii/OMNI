@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Dict, Optional
 
 from backend.app.cad.cad_script_runner import execute_generated_cad_script
@@ -8,9 +9,13 @@ from backend.app.engineering.domains.workshop_parts.workshop_part_schema import 
 from backend.app.engineering.mission_schema import build_engineering_mission
 from backend.app.engineering.validation_engine import validate_mission
 from backend.app.omni_core.forge_artifact_service import create_cad_export_artifact_manifest
+from backend.app.omni_core.forge_validation_evidence import export_validation_evidence
 
 
-def run_omni_forge_validation(mission_text: str) -> Dict:
+FORGE_VALIDATION_OUTPUT_ROOT = Path("outputs/omni_forge/validation_runs")
+
+
+def run_omni_forge_validation(mission_text: str, *, export_evidence: bool = False) -> Dict:
     """
     OMNI Forge Level 2 service.
 
@@ -32,12 +37,15 @@ def run_omni_forge_validation(mission_text: str) -> Dict:
     if cad_plan:
         report["cad_plan"] = cad_plan
 
-    return {
+    result = {
         "status": "success",
         "forge_level": "level_2_cad_parameter_planning" if cad_plan else "level_1_validation",
         "message": "OMNI Forge validation completed.",
         "report": report,
     }
+    if export_evidence:
+        result["evidence"] = export_validation_evidence(report, FORGE_VALIDATION_OUTPUT_ROOT)
+    return result
 
 
 def run_omni_forge_cad_script_generation(mission_text: str) -> Dict:
