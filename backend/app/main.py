@@ -70,6 +70,10 @@ class ForgeMissionRequest(BaseModel):
     mission: str
 
 
+class ForgeValidationRequest(ForgeMissionRequest):
+    export_evidence: bool = False
+
+
 class ForgeScriptExecutionRequest(BaseModel):
     script_path: str
 
@@ -355,7 +359,7 @@ def run_mission(request: MissionRequest):
 
 
 @app.post("/forge/validate")
-def forge_validate(request: ForgeMissionRequest):
+def forge_validate(request: ForgeValidationRequest):
     """
     OMNI Forge Level 2 endpoint.
 
@@ -376,7 +380,9 @@ def forge_validate(request: ForgeMissionRequest):
         )
 
     try:
-        return sanitize_legacy_names(run_omni_forge_validation(mission))
+        return sanitize_legacy_names(
+            run_omni_forge_validation(mission, export_evidence=request.export_evidence)
+        )
 
     except Exception as error:
         raise HTTPException(
