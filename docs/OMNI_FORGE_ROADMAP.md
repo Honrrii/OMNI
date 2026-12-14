@@ -33,6 +33,13 @@ Output:
 - CAD parameter plan
 - Artifact folder
 
+The local `POST /forge/validate` endpoint accepts `"export_evidence": true` to
+save the structured mission and matching validation report in a new folder
+under `outputs/omni_forge/validation_runs/`. The default request writes no
+evidence. A complete export means both records are readable and match the
+same run; it does not mean the validation verdict passed. The export stores
+the mission text locally and does not execute CAD or control hardware.
+
 ## Phase 2: CAD Generation
 
 Output:
