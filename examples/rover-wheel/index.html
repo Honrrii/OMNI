@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMNI | Rover Wheel Lab</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"../../frontend/node_modules/three/build/three.module.js","three/addons/":"../../frontend/node_modules/three/examples/jsm/"}}
+</script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">OMNI / ASSEMBLY PROTOTYPE 01</p><h1>Rover Wheel Lab</h1>
+<p>Orbit the model, pull the assembly apart, and inspect each installed part.</p></header>
+<div class="lab">
+<section class="stage" aria-label="Wheel preview">
+  <div id="view"><p id="graphics-status" role="status">Loading 3D preview…</p></div>
+  <div class="controls"><label for="explode">Explode assembly</label><output id="amount" for="explode">0%</output>
+  <input id="explode" type="range" min="0" max="100" value="0">
+  <div class="scale"><span>Installed</span><span>Exploded</span></div></div>
+</section>
+<aside aria-label="Parts list">
+  <p class="eyebrow">BILL OF MATERIALS</p><h2 id="count"></h2>
+  <div id="parts" aria-label="Select a part"></div>
+  <div id="detail" aria-live="polite">Select a part here or in the 3D view.</div>
+</aside>
+</div>
+<footer>Illustrative assembly only. No load, fit, or physics validation.</footer>
+</main>
+<script type="module" src="./viewer.mjs"></script>
+</body>
+</html>
